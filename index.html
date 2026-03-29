@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For You ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: black;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    overflow: hidden;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* hearts */
+.heart {
+    position: absolute;
+    color: red;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+.container {
+    position: absolute;
+    text-align: center;
+}
+
+button {
+    padding: 12px 22px;
+    margin: 10px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    background: red;
+    color: white;
+    font-size: 16px;
+}
+
+input {
+    padding: 8px;
+    border-radius: 8px;
+    border: none;
+}
+
+.hidden {
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div id="hearts"></div>
+
+<!-- FIRST SCREEN -->
+<div class="container" id="main">
+    <h1>Do you love me? 👀</h1>
+    <button onclick="nextStep()">Yes</button>
+    <button onclick="annoy()">Obviously Yes</button>
+    <button onclick="annoy()">Ofcourse Yes</button>
+</div>
+
+<!-- MATH -->
+<div class="container hidden" id="math">
+    <h2>Waittt 😤</h2>
+    <p>First answer this without Google 😏</p>
+    <p><b>What is 67 - 13?</b></p>
+    <input type="text" id="mathAns">
+    <br><br>
+    <button onclick="checkMath()">Submit</button>
+</div>
+
+<!-- PASSWORD -->
+<div class="container hidden" id="passwordBox">
+    <h2>Okay smart 😌 now password</h2>
+    <p>Hint: something only you & I know 👀</p>
+    <input type="text" id="pass">
+    <br><br>
+    <button onclick="checkPass()">Submit</button>
+</div>
+
+<!-- FINAL NOTE -->
+<div class="container hidden" id="note">
+    <h2>For You 💌</h2>
+    <p>
+    I'm really sorry… I didn't mean to hurt you like that. <br><br>
+    I never wanted things to go this way. <br><br>
+    Maybe I messed up, maybe I said things wrong…  
+    but you matter to me more than I show. <br><br>
+    I just hope… you understand me a little ❤️
+    </p>
+</div>
+
+<script>
+// hearts
+function createHearts() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}
+setInterval(createHearts, 300);
+
+// flow
+function nextStep() {
+    document.getElementById("main").classList.add("hidden");
+    document.getElementById("math").classList.remove("hidden");
+}
+
+function annoy() {
+    alert("Itna easy nahi hai 😏 try properly");
+}
+
+function checkMath() {
+    let ans = document.getElementById("mathAns").value;
+
+    if(ans == "54") {
+        document.getElementById("math").classList.add("hidden");
+        document.getElementById("passwordBox").classList.remove("hidden");
+    } else {
+        alert("Wrong 😤 padhai karo thodi");
+    }
+}
+
+function checkPass() {
+    let input = document.getElementById("pass").value.toLowerCase();
+
+    if(input === "love" || input === "us" || input === "secret") {
+        document.getElementById("passwordBox").classList.add("hidden");
+        document.getElementById("note").classList.remove("hidden");
+    } else {
+        alert("Wrong 😤 think again");
+    }
+}
+</script>
+
+</body>
+</html>
